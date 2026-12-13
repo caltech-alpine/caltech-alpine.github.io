@@ -366,29 +366,18 @@ function alpine_role_status_line($role)
 
 /**
  * The status line as HTML. Same words as alpine_role_status_line(); the one
- * difference is a HANDOVER, which is followed by the address of whoever is
- * leaving the job. They are the person who can actually explain it (Kyle,
- * 2026-12-12: the point of the line is "contact the person if you're
- * interested in learning more").
- *
- * THE ADDRESS IS SHOWN, NOT HIDDEN BEHIND A LABEL (Kyle, 2026-12-12: "mail to
- * sucks. maximum would be a copy email"). A bare mailto link whose text is the
- * address, with no subject, is exactly what assets/js/site.js turns into a
- * click-to-copy button, so this needs no code of its own to get one. Do not
- * add a subject: a prefilled link is kept as mailto and only gets a copy
- * button beside it. No email on file -> just the sentence.
+ * difference is a HANDOVER, whose sentence links to the Contact section of
+ * About (Kyle, 2026-12-12: the point of the line is "contact the person if
+ * you're interested in learning more", and "get in touch is better. maybe it
+ * links to the contacts page"). Not a mailto link and not a printed address:
+ * he ruled out both the same day ("mail to sucks"). Contact is where the
+ * addresses already live, with the copy buttons site.js gives them.
  */
 function alpine_role_status_html($role)
 {
     $line = alpine_role_status_line($role);
     if ($line === '' || $role['state'] !== ALPINE_ROLE_HANDOVER) { return e($line); }
-
-    $links = array();
-    foreach ($role['holders'] as $person) {
-        if (empty($person['email'])) { continue; }
-        $links[] = '<a href="mailto:' . e($person['email']) . '">' . e($person['email']) . '</a>';
-    }
-    return $links ? e($line) . ' ' . implode(', ', $links) : e($line);
+    return '<a href="' . e(url('about.php#contact')) . '">' . e($line) . '</a>';
 }
 
 /* alpine_role_help_phrase() and alpine_role_need_phrase() lived here. Both
