@@ -9,7 +9,25 @@ rather than describing it.
 
 ---
 
-## 2026-11-02 (latest) - hiking job title reverted
+## 2026-12-12 (latest) - Secretary is looking for a replacement
+
+**Who:** Claude, at Kyle's instruction ("push it. and update the caltech").
+**Deployed:** `2c2a380`, to **https://alpine.caltech.edu**. No failures.
+
+Secretary's `recruiting` cell in `data/roles.csv` says "Interested? Get in
+touch", so the role shows in "What the club needs right now" on Get Involved,
+linked to About#contact. That list no longer prints holder names under each
+role: role and status only. Kyle pushed; CI went green; then `tools/publish.bat`.
+Afterwards the live Get Involved page carried the new line in both places.
+
+```
+GitHub's checks on 2c2a380 passed.
+backed up the current site to /srv/www.alpine.caltech.edu/www/backups/docroot-2026-12-12-1624
+  ok   https://alpine.caltech.edu is serving 2c2a380 - the commit just published.
+  ok   the home page loads and is ours.
+```
+
+## 2026-11-02 - hiking job title reverted
 
 **Who:** Claude, at Kyle's instruction ("revert jarek to hiking / backpacking
 coordinator. publish.").
