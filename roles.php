@@ -110,22 +110,17 @@ alpine_page_hero(array(
              at a glance. One shape -- filled over seats -- and the comparison
              is free. alpine_role_status_line() owns the wording.
 
-             The holders are still named, because "1/2 filled" beside a job
-             with a president in it and beside a job with nobody in it are
-             different facts, and the name is what separates them without a
-             sentence doing the explaining. */ ?>
+             NO HOLDER NAMES HERE (Kyle, 2026-12-12: "we don't need Kyle
+             Hunady on the front page"). Somebody reading this list wants to
+             know which jobs are free, not who is in the others; the fraction
+             already says whether a seat is taken, and the role card below
+             names the holders for anyone who wants them. Role and status, and
+             every row the same shape. */ ?>
     <ul class="wanted mt-lg">
       <?php foreach ($ordered as $r): ?>
-        <?php
-          $holderNames = array();
-          foreach ($r['holders'] as $person) { $holderNames[] = e($person['name']); }
-        ?>
         <li class="wanted__item">
           <div class="wanted__who">
             <a class="wanted__role" href="#<?= e($r['role_id']) ?>"><?= e(alpine_role_title($r)) ?></a>
-            <?php if ($holderNames): ?>
-              <span class="wanted__holders"><?= alpine_list_phrase($holderNames) ?></span>
-            <?php endif; ?>
           </div>
           <span class="wanted__note"><?= e(alpine_role_status_line($r)) ?></span>
         </li>

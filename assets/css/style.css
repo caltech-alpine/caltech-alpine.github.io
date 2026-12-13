@@ -1961,13 +1961,6 @@ main  { flex: 1 0 auto; }
   color: var(--accent-text);
 }
 .wanted__role:hover { color: var(--alpenglow-hover); }
-/* Who is in it, under the title. Present only when somebody is. */
-.wanted__holders {
-  display: block;
-  margin-top: .1rem;
-  font-size: .88rem;
-  color: var(--text-mute);
-}
 /* Quiet on purpose: no badge, no colour coding, no bar. It is two words of
    fact beside a name, and the eye should reach the name first. */
 .wanted__note {
