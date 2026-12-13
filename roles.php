@@ -122,7 +122,7 @@ alpine_page_hero(array(
           <div class="wanted__who">
             <a class="wanted__role" href="#<?= e($r['role_id']) ?>"><?= e(alpine_role_title($r)) ?></a>
           </div>
-          <span class="wanted__note"><?= e(alpine_role_status_line($r)) ?></span>
+          <span class="wanted__note"><?= alpine_role_status_html($r) ?></span>
         </li>
       <?php endforeach; ?>
     </ul>
@@ -206,7 +206,7 @@ alpine_page_hero(array(
                   <?php endif; ?>
 
                   <?php if ($status !== ''): ?>
-                    <span class="role__status"><?= e($status) ?></span>
+                    <span class="role__status"><?= alpine_role_status_html($r) ?></span>
                   <?php endif; ?>
                 </p>
               <?php endif; ?>

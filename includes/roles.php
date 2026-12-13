@@ -364,6 +364,30 @@ function alpine_role_status_line($role)
     return $role['filled'] . '/' . $seats . ' filled';
 }
 
+/**
+ * The status line as HTML. Same words as alpine_role_status_line(); the one
+ * difference is a HANDOVER, whose sentence becomes a mail link to whoever is
+ * leaving the job. They are the person who can actually explain it (Kyle,
+ * 2026-12-12: the point of the line is "contact the person if you're
+ * interested in learning more"), and the link carries the ask without the
+ * list having to print their name. No email on file -> plain text.
+ */
+function alpine_role_status_html($role)
+{
+    $line = alpine_role_status_line($role);
+    if ($line === '' || $role['state'] !== ALPINE_ROLE_HANDOVER) { return e($line); }
+
+    $emails = array();
+    foreach ($role['holders'] as $person) {
+        if (!empty($person['email'])) { $emails[] = $person['email']; }
+    }
+    if (!$emails) { return e($line); }
+
+    $href = 'mailto:' . implode(',', $emails)
+          . '?subject=' . rawurlencode(alpine_role_title($role) . ' role');
+    return '<a href="' . e($href) . '">' . e($line) . '</a>';
+}
+
 /* alpine_role_help_phrase() and alpine_role_need_phrase() lived here. Both
    existed to bend a role title into the middle of a sentence -- "to take on
    another President", "the club is short a Talks Coordinator" -- and both went
