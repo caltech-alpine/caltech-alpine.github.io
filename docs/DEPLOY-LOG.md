@@ -22,6 +22,8 @@ Fixed: opaque icons centre the C at 84%, a centred preview card, JSON-LD
 `WebSite` + `SportsClub.logo`, robots.txt turns Googlebot-Image away from the
 on-dark artwork, home title 95 -> 56 characters, sitemap `lastmod`. Google
 refreshes icons and thumbnails on its own schedule, usually days to weeks.
+Follow-up `08e8523` (live): `sameAs` the club's Facebook and Instagram, the
+addresses the old site linked.
 
 ## 2026-12-16 - hero fills the first screen
 
