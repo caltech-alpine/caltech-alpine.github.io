@@ -814,7 +814,11 @@ body.nav-open { overflow: hidden; }
   position: relative;
   display: grid;
   align-content: center;
-  min-height: clamp(30rem, 76vh, 46rem);
+  /* Fill the first screen under the sticky masthead (4.4rem + 1px rule), so the
+     hero is the whole opening view at any window height (Kyle, 2026-12-16).
+     svh, not vh, so a phone's collapsing address bar does not push it past the fold. */
+  min-height: max(30rem, calc(100vh - 4.4rem - 1px));
+  min-height: max(30rem, calc(100svh - 4.4rem - 1px));
   padding-block: clamp(4rem, 10vw, 7rem);
   max-width: 60rem;
 }
