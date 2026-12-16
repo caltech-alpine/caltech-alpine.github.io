@@ -198,6 +198,12 @@ $siteRoot = rtrim(cfg('site.url'), '/');
     'url'      => cfg('site.url'),
     'logo'     => $siteRoot . '/' . asset('images/icon-512.png'),
     'image'    => $siteRoot . '/' . asset('images/social-default.png'),
+    /* The club's own accounts, as the old site linked them. Lets Google tie
+       the Facebook page in image results to this club. */
+    'sameAs'   => array(
+        'https://www.facebook.com/CaltechAlpineClub/',
+        'https://www.instagram.com/caltech.alpine.club/',
+    ),
     'description' => cfg('site.description'),
     'address'  => array(
         '@type' => 'PostalAddress',
