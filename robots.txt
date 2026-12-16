@@ -9,4 +9,14 @@ Allow: /
 Disallow: /tools/
 Disallow: /cache/
 
+# THE ON-DARK ARTWORK IS NOT FOR IMAGE SEARCH (2026-12-16). These files are
+# transparent with paper-coloured lettering, drawn for the ink masthead. Google
+# Images showed logo-on-dark.svg on a white tile as a faded, half-invisible
+# logo. The pages still load them; only the image crawler is turned away.
+User-agent: Googlebot-Image
+Disallow: /assets/images/logo-on-dark.svg
+Disallow: /assets/images/mark-on-dark.svg
+Disallow: /assets/images/mark-on-dark-512.png
+Disallow: /assets/images/favicon-on-dark.svg
+
 Sitemap: https://alpine.caltech.edu/sitemap.php

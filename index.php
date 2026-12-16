@@ -266,8 +266,8 @@ require __DIR__ . '/includes/header.php';
                About, one click away. */ ?>
       <p>
         The Caltech Alpine Club has organized outdoor trips since
-        <?= e(cfg('facts.founded')) ?>. Members include students, postdocs,
-        faculty, staff, JPL employees, and people from outside Caltech.
+        <?= e(cfg('facts.founded')) ?>. Students, postdocs, faculty, staff,
+        JPL employees, and people from outside Caltech all go on trips.
       </p>
     </div>
 

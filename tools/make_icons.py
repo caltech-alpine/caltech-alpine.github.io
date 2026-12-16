@@ -170,6 +170,28 @@ def save(im, path):
     return os.path.getsize(path)
 
 
+# THE OPAQUE ICONS ARE CENTRED ON THE C, AND INSET (2026-12-16). Google Search
+# draws a site's icon in a CIRCLE, cut from whichever opaque icon it picked
+# (.ico, apple-touch or icon-192). Rendered full-bleed, the C touched all four
+# edges and its circle sits 18 units right of the frame's centre (cx 274 of
+# 512), so the crop shaved the right end of the C and the result read as off
+# centre in the result list. These files now put the C's own centre on the
+# frame centre at ARC_FRAC of the width, which leaves a ring of paper inside
+# any circular crop. The transparent SVGs the browser tab uses are untouched.
+ARC_CX, ARC_CY = 274.26 / 512.0, 256.0 / 512.0
+ARC_FRAC = 0.84
+
+
+def centered(src, size, background):
+    """`src` with the C's centre on the frame centre, at ARC_FRAC of `size`."""
+    inner = max(1, int(round(size * ARC_FRAC)))
+    art = render(src, inner)
+    out = Image.new("RGBA", (size, size), background or (0, 0, 0, 0))
+    out.paste(art, (int(round(size / 2.0 - ARC_CX * inner)),
+                    int(round(size / 2.0 - ARC_CY * inner))), art)
+    return out
+
+
 def maskable(size):
     """The mark inset on a full-bleed ground, for Android's icon masking.
 
@@ -194,7 +216,8 @@ def main():
         if not os.path.exists(os.path.join(IMAGES, src)):
             print("  SKIP  %s is missing -- run tools/trace_logo.py" % src)
             continue
-        im = render(src, size, background)
+        im = (centered(src, size, background) if background
+              else render(src, size, background))
         n = save(im, os.path.join(IMAGES, out))
         written[out] = im
         print("  wrote %-24s %3dx%-3d %6.1f KB  from %s"
@@ -215,7 +238,7 @@ def main():
     # is assembled from the largest with the others appended.
     #
     # See ICO_SRC and ICO_BACKGROUND above for why this one file is opaque.
-    frames = [render(ICO_SRC, s, ICO_BACKGROUND) for s in ICO_SIZES]
+    frames = [centered(ICO_SRC, s, ICO_BACKGROUND) for s in ICO_SIZES]
     ico_path = os.path.join(ROOT, "favicon.ico")
     frames[-1].save(ico_path, format="ICO",
                     sizes=[(s, s) for s in ICO_SIZES],

@@ -28,6 +28,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 <?php foreach ($pages as $p): ?>
   <url>
     <loc><?= e($base . $p[0]) ?></loc>
+    <lastmod><?= e(date('Y-m-d', filemtime(__DIR__ . '/' . ($p[0] === '' ? 'index.php' : $p[0])))) ?></lastmod>
     <priority><?= e($p[1]) ?></priority>
   </url>
 <?php endforeach; ?>

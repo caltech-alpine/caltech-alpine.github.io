@@ -67,7 +67,11 @@ def mark_layer(size):
     this script has that is awkward to install, and the rest of the image is
     still worth generating without it.
     """
-    svg = os.path.join(IMAGES, "favicon.svg")
+    # favicon-ON-DARK, because this panel is ink. favicon.svg paints its
+    # mountain ink and flips it only under a prefers-color-scheme media query,
+    # which cairosvg never fires, so until 2026-12-16 the mountain was ink on
+    # ink and the preview showed a bare orange arc.
+    svg = os.path.join(IMAGES, "favicon-on-dark.svg")
     if not os.path.exists(svg):
         return None
     try:
@@ -141,34 +145,32 @@ def main():
         img.paste(white, (-int(W * 0.07), -int(texture.height * 0.18)), mask)
 
     d = ImageDraw.Draw(img)
-    x = 84
 
-    # Accent rule, the same one that sits above the hero eyebrow.
-    d.rectangle([x, 150, x + 88, 155], fill=ALPENGLOW)
+    # CENTRED, AND EVERYTHING THAT MATTERS INSIDE THE MIDDLE SQUARE (2026-12-16).
+    # Google Search shows this image as a SQUARE thumbnail cut from the
+    # centre, and the old left-aligned layout came out as "LPINE CLUB" beside
+    # half an arc. Slack and iMessage still show the full 1200x630, where a
+    # centred card reads fine. The mark, the eyebrow and the name all sit in
+    # x = 285..915, the square Google keeps; the assert measures it.
+    def centre(text, y, f, fill):
+        w = d.textlength(text, font=f)
+        d.text(((W - w) / 2.0, y), text, font=f, fill=fill)
+        return w
 
-    d.text((x, 188), "C A L T E C H", font=font(27, True), fill=MUTED)
-
-    d.text((x, 236), "ALPINE CLUB", font=font(104, True), fill=(255, 255, 255))
-
-    # The site's identity line, the same sentence the homepage h1 and the
-    # footer carry. It was the slogan "Less lab. More mountains.", which came
-    # off the site on 2026-08-31 and was not replaced; leaving it here would
-    # have made the link preview promise a page that no longer says it.
-    # 38 rather than 46 because this sentence is 42 characters and has to clear
-    # the mark at x=830. Measured, not guessed.
-    d.text((x, 372), "Trips, shared gear, and people to go with.", font=font(38), fill=ALPENGLOW)
-
-    # NOT "to get Caltech and JPL outdoors": membership is open to anyone, and
-    # this image is the first thing somebody sees when a link is pasted.
-    d.text((x, 452), "Hiking, backpacking, climbing, and skiing.", font=font(28), fill=PAPER)
-    d.text((x, 490), "Open to Caltech, JPL and anyone else.", font=font(28), fill=PAPER)
-
-    d.text((x, 552), "alpine.caltech.edu", font=font(25), fill=MUTED)
-
-    # The mark, on the right, clear of the longest line of text above.
-    mark = mark_layer(280)
+    mark = mark_layer(210)
     if mark is not None:
-        img.paste(mark, (W - 280 - 90, (H - 280) // 2), mark)
+        # The C's centre is 18 units right of the frame's (cx 274 of 512), so
+        # the frame is nudged left by that much to centre the C, not the box.
+        img.paste(mark, ((W - 210) // 2 - 7, 56), mark)
+
+    centre("C A L T E C H", 300, font(28, True), MUTED)
+    name_w = centre("ALPINE CLUB", 340, font(86, True), (255, 255, 255))
+    assert name_w <= 610, "name %d px overflows the square crop" % name_w
+
+    # The site's identity line, the same sentence the homepage h1 carries.
+    centre("Trips, shared gear, and people to go with.", 462, font(34), ALPENGLOW)
+    centre("Hiking · backpacking · climbing · skiing", 515, font(27), PAPER)
+    centre("alpine.caltech.edu", 568, font(24), MUTED)
 
     img.save(OUT, "PNG", optimize=True)
     print("  wrote %s (%.0f KB, %dx%d)"

@@ -30,8 +30,12 @@ $pageDesc   = isset($PAGE['description']) ? $PAGE['description'] : cfg('site.des
 $currentNav = isset($PAGE['nav']) ? $PAGE['nav'] : '';
 $bodyClass  = isset($PAGE['class']) ? $PAGE['class'] : '';
 
+/* THE HOME TITLE IS SHORT ON PURPOSE (2026-12-16). It was the name plus the
+   tagline, 95 characters, which Google cut to "Caltech Alpine Club — Outdoor
+   adventures for..." in every result. Google shows about 60. The name plus the
+   activity words somebody types fits, and the tagline stays in the hero. */
 $fullTitle = $pageTitle === ''
-    ? cfg('site.name') . ' — ' . cfg('site.tagline')
+    ? cfg('site.name') . ' — ' . cfg('site.title_words')
     : $pageTitle . ' — ' . cfg('site.name');
 
 /* Canonical URL. Defaults to this script's own name, which is right for every
@@ -169,13 +173,38 @@ $ogImage = alpine_has_image('social.jpg') ? 'images/social.jpg'
 
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
 
+<?php /* STRUCTURED DATA. `logo` is what Google shows beside the club in a
+         knowledge panel and in image results, and until 2026-12-16 there was
+         none, so Google picked the masthead <img>: logo-on-dark.svg, whose
+         paper-coloured lettering vanished on Google's white tile. icon-512.png
+         is opaque, square and on paper, so it reads on any background.
+         WebSite + name is what Google uses for the site name above a result. */
+$siteRoot = rtrim(cfg('site.url'), '/');
+?>
+<script type="application/ld+json">
+<?= json_encode(array(
+    '@context' => 'https://schema.org',
+    '@type'    => 'WebSite',
+    'name'     => cfg('site.name'),
+    'alternateName' => array('CAC', 'Caltech Alpine'),
+    'url'      => $siteRoot . '/',
+), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
+</script>
 <script type="application/ld+json">
 <?= json_encode(array(
     '@context' => 'https://schema.org',
     '@type'    => 'SportsClub',
     'name'     => cfg('site.name'),
     'url'      => cfg('site.url'),
+    'logo'     => $siteRoot . '/' . asset('images/icon-512.png'),
+    'image'    => $siteRoot . '/' . asset('images/social-default.png'),
     'description' => cfg('site.description'),
+    'address'  => array(
+        '@type' => 'PostalAddress',
+        'addressLocality' => 'Pasadena',
+        'addressRegion'   => 'CA',
+        'addressCountry'  => 'US',
+    ),
     'foundingDate' => (string) cfg('facts.founded'),
     'parentOrganization' => array(
         '@type' => 'CollegeOrUniversity',

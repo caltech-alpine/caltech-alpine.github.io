@@ -38,6 +38,9 @@ return array(
            Alpine Club — Outdoor adventures for Caltech, JPL", which is the part
            that has to survive. */
         'tagline'     => 'Outdoor adventures for Caltech, JPL, and the extended Caltech community.',
+        /* The home page <title> after the name. Keep the whole title under 60
+           characters, or Google truncates it. */
+        'title_words' => 'Hiking, Climbing, and Skiing Trips',
         /* Search results and link previews only. Deliberately NOT the same as the
            hero line: this one has to carry the activity words somebody would
            actually type into a search box. */
