@@ -9,7 +9,19 @@ rather than describing it.
 
 ---
 
-## 2026-12-12 (latest) - Secretary is looking for a replacement
+## 2026-12-16 (latest) - hero fills the first screen
+
+**Who:** Claude, at Kyle's instruction ("it's not filling the screen when you start. sloppy. push and upload").
+**Deployed:** `dbfe141`, to **https://alpine.caltech.edu**. No failures.
+
+`.hero__inner` was `min-height: clamp(30rem, 76vh, 46rem)`, so on a 1440x900
+window the hero stopped 145 px short and the officer strip showed above the
+fold. Now `max(30rem, 100svh - 4.4rem - 1px)` (masthead height). Checked
+locally through real PHP: hero ends at exactly 900 px on 1440x900 and 844 px
+on a 390x844 phone, no horizontal overflow. CI green, then `bin/deploy` over
+plink; it confirmed the live site serves `dbfe141`.
+
+## 2026-12-12 - Secretary is looking for a replacement
 
 **Who:** Claude, at Kyle's instruction ("push it. and update the caltech").
 **Deployed:** `2c2a380`, to **https://alpine.caltech.edu**. No failures.
