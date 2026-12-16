@@ -9,7 +9,21 @@ rather than describing it.
 
 ---
 
-## 2026-12-16 (latest) - hero fills the first screen
+## 2026-12-16 (latest) - how the club looks in Google
+
+**Who:** Claude, at Kyle's instruction ("the logo is off and the thumbnail is ugly. fix this. push and submit to page").
+**Deployed:** `3b7898d`, to **https://alpine.caltech.edu**. No failures.
+
+Google drew the icon in a circle cut from a full-bleed icon whose C sits off
+centre, and showed the link-preview image as a centre square ("LPINE CLUB",
+mountain invisible). Google Images also showed the masthead's transparent
+`logo-on-dark.svg` on white as a faded logo, because no `logo` was declared.
+Fixed: opaque icons centre the C at 84%, a centred preview card, JSON-LD
+`WebSite` + `SportsClub.logo`, robots.txt turns Googlebot-Image away from the
+on-dark artwork, home title 95 -> 56 characters, sitemap `lastmod`. Google
+refreshes icons and thumbnails on its own schedule, usually days to weeks.
+
+## 2026-12-16 - hero fills the first screen
 
 **Who:** Claude, at Kyle's instruction ("it's not filling the screen when you start. sloppy. push and upload").
 **Deployed:** `dbfe141`, to **https://alpine.caltech.edu**. No failures.
