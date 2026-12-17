@@ -373,8 +373,12 @@ person holds all the access and then graduates.
       Calendar → Settings → *Access permissions* → *Make available to public*.
       The site reads it over the anonymous ICS feed, so an accidentally private
       calendar shows as an empty "Coming Up" and nothing else.
-- [ ] **The club email addresses.** Make sure they can read `alpine@caltech.edu`
-      and `alpine-secretary@caltech.edu` — the site sends visitors to both.
+- [ ] **The club email addresses.** Make sure they can read
+      `alpine-secretary@caltech.edu` — the site sends visitors there.
+      `alpine@caltech.edu` stopped working in December 2026, so general
+      questions go to the President's own address, from the roster. If the
+      club gets a working shared mailbox again, put it in `links.officers` in
+      `includes/config.php` and the site uses it instead.
 - [ ] **Slack.** Whatever is needed to send invites.
 - [ ] **Remove your own access when you go** — the three steps at the end of
       [docs/ACCESS.md](docs/ACCESS.md), including the one people skip: checking

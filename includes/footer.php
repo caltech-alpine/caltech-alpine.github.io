@@ -39,6 +39,19 @@
             <a href="mailto:<?= e(cfg('links.secretary')) ?>"><?= e(cfg('links.secretary')) ?></a>
           </dd>
         <?php endif; ?>
+
+        <?php /* IKON and deals (Kyle, 2026-12-17: "we get a lot of IKON
+                 questions"). The Partnerships & Deals Lead's own address, from
+                 the roster; an empty job falls back to the general address,
+                 and then this line is dropped as a repeat of the first. */
+              require_once __DIR__ . '/roles.php';
+              $footerDeals = alpine_role_contact('partnerships'); ?>
+        <?php if ($footerDeals['email'] !== '' && $footerDeals['email'] !== cfg('links.officers')): ?>
+          <dt>IKON Pass discounts</dt>
+          <dd>
+            <a href="mailto:<?= e($footerDeals['email']) ?>"><?= e($footerDeals['email']) ?></a>
+          </dd>
+        <?php endif; ?>
       </dl>
     </div>
 

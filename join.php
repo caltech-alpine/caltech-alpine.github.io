@@ -252,14 +252,13 @@ $secretaryMail = 'mailto:' . cfg('links.secretary') . '?'
                  . 'outside Caltech and JPL need to bring their own.</p>',
         ),
         array(
-            'q' => 'Does the club have an IKON Pass discount?',
+            'q' => 'Does the club have IKON Pass discounts?',
             /* Says who to ask, not what the deal is: data/benefits.csv explains
                why no deal is advertised until it is confirmed for the season. */
-            'a' => "<p>Ask the club's " . e($partner['title'] !== '' ? $partner['title'] : 'Partnerships & Deals Lead')
-                 . ($partner['name'] !== '' ? ', ' . e($partner['name']) . ',' : '')
-                 . ' at <a href="mailto:' . e($partner['email']) . '?subject=IKON+Pass">'
-                 . e($partner['email']) . '</a>. IKON Pass questions and every other '
-                 . 'member discount go to that job.</p>',
+            'a' => '<p>Ask ' . ($partner['name'] !== '' ? e($partner['name']) . ', ' : '')
+                 . "the club's " . e($partner['title'] !== '' ? $partner['title'] : 'Partnerships & Deals Lead')
+                 . ', at <a href="mailto:' . e($partner['email']) . '?subject=IKON+Pass">'
+                 . e($partner['email']) . '</a>.</p>',
         ),
         array(
             'q' => 'How does the club handle safety?',

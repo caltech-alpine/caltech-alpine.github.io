@@ -89,6 +89,20 @@ AlpineCalendar::configure($ALPINE_CONFIG['calendar']);
    the static builder is running, or on the command line. */
 alpine_activity_page();
 
+/* The general-questions address. A blank links.officers means the club has no
+   working shared mailbox (alpine@caltech.edu died, 2026-12-17), so every
+   "contact the officers" link and every empty-job fallback goes to whoever
+   holds the President job, then to the secretary address if nobody does. */
+if (trim((string) cfg('links.officers')) === '') {
+    require_once __DIR__ . '/roles.php';
+    $alpineOfficers = (string) cfg('links.secretary');
+    foreach (alpine_role_holders('president') as $alpinePresident) {
+        if ($alpinePresident['email'] !== '') { $alpineOfficers = $alpinePresident['email']; break; }
+    }
+    $GLOBALS['ALPINE_CONFIG']['links']['officers'] = $alpineOfficers;
+    unset($alpineOfficers, $alpinePresident);
+}
+
 /**
  * Recursive array merge where the override wins for scalars but nested arrays
  * are merged rather than replaced wholesale.

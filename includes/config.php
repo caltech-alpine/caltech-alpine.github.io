@@ -163,7 +163,13 @@ return array(
              secretary  membership questions, including join requests from
                         people with no Caltech or JPL affiliation.
            --------------------------------------------------------------- */
-        'officers'     => 'alpine@caltech.edu',
+        /* officers is BLANK ON PURPOSE (2026-12-17). The shared mailbox
+           alpine@caltech.edu stopped working, so until the club has a live
+           one again a blank here means "the President's own address", taken
+           from data/people.csv + data/assignments.csv by includes/bootstrap.php.
+           An election then changes it with nobody editing this file. When a
+           working shared mailbox exists, put it back here and that wins. */
+        'officers'     => '',
         'list'         => 'alpineclub@caltech.edu',
         'secretary'    => 'alpine-secretary@caltech.edu',
 
