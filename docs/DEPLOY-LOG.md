@@ -9,7 +9,19 @@ rather than describing it.
 
 ---
 
-## 2026-12-17 (latest) - alpine@caltech.edu retired; footer shows IKON Pass discounts
+## 2026-12-17 (latest) - Nav: underline sweeps out on hover (Billinge-site style)
+
+**Who:** Claude, at Kyle's instruction ("improve the navbar to be more like
+simon's. i like the hover over effect").
+**Deployed:** `b890b50`. On hover, keyboard focus and the current page, an
+accent underline grows from the centre of the link and the text turns the
+on-dark accent. This replaces the grey hover pill. The mobile menu now marks
+the current page the same way. Checked at the 1060 px breakpoint: six links
+plus Join on one line, nav ending at 923 px, Join at 1003 px, no horizontal
+overflow. Also checked at 1280 px and 375 px. CI green; `bin/deploy` reported
+"serving b890b50"; `verify_deploy.py --expect b890b50`: 26 checks, 0 failed.
+
+## 2026-12-17 - alpine@caltech.edu retired; footer shows IKON Pass discounts
 
 **Who:** Claude, at Kyle's instruction ("add deals shark email to the footer
 ... alpine@caltech.edu is dead, let's just replace it with zach (presidents)
