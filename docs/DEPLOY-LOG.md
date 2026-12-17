@@ -9,7 +9,12 @@ rather than describing it.
 
 ---
 
-## 2026-12-17 (latest) - Contact: "the officer who runs it" row removed
+## 2026-12-17 (latest) - Gear cards carry their booking link; Contact labels are questions
+
+**Who:** Claude, at Kyle's instruction ("put the link and the email in the same div ... where people will be reading the availability").
+**Deployed:** `324a386`. CI green; `bin/deploy` reported "serving 324a386". No failures.
+
+## 2026-12-17 - Contact: "the officer who runs it" row removed
 
 **Who:** Claude, at Kyle's instruction ("remove 'the officer who runs it'").
 **Deployed:** `fad8039`. CI green; `bin/deploy` reported "serving fad8039";
