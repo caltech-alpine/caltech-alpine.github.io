@@ -8,6 +8,7 @@
 
 require_once __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/benefits.php';
+require_once __DIR__ . '/includes/roles.php';
 require_once __DIR__ . '/includes/partials.php';
 
 $PAGE = array(
@@ -20,6 +21,10 @@ $PAGE = array(
 
 $slack   = cfg('links.slack');
 $mailing = cfg('links.mailing_list');
+/* IKON Pass questions are the commonest deals question the officers get, and
+   they belong to the Partnerships & Deals Lead. The address is the holder's,
+   derived from the roster; an empty job falls back to the officers' mailbox. */
+$partner = alpine_role_contact('partnerships');
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -245,6 +250,16 @@ $secretaryMail = 'mailto:' . cfg('links.secretary') . '?'
             'a' => '<p>Caltech and JPL affiliates can borrow or rent gear through the club '
                  . 'and the <a href="' . e(url('gear.php')) . '">Caltech Y</a>. Members '
                  . 'outside Caltech and JPL need to bring their own.</p>',
+        ),
+        array(
+            'q' => 'Does the club have an IKON Pass discount?',
+            /* Says who to ask, not what the deal is: data/benefits.csv explains
+               why no deal is advertised until it is confirmed for the season. */
+            'a' => "<p>Ask the club's " . e($partner['title'] !== '' ? $partner['title'] : 'Partnerships & Deals Lead')
+                 . ($partner['name'] !== '' ? ', ' . e($partner['name']) . ',' : '')
+                 . ' at <a href="mailto:' . e($partner['email']) . '?subject=IKON+Pass">'
+                 . e($partner['email']) . '</a>. IKON Pass questions and every other '
+                 . 'member discount go to that job.</p>',
         ),
         array(
             'q' => 'How does the club handle safety?',

@@ -29,7 +29,7 @@ require_once __DIR__ . '/includes/partials.php';
 $PAGE = array(
     'title'       => 'Contact',
     'description' => 'How to reach the Caltech Alpine Club officers: general questions, '
-                   . 'membership, gear reservations and sponsorship.',
+                   . 'membership, gear reservations, the IKON Pass and club deals, and sponsorship.',
     'nav'         => 'contact.php',
 );
 
@@ -53,7 +53,7 @@ if (cfg('links.secretary')) {
 $routes[] = array('ask' => 'Reserving club climbing, ice or packrafting gear',
                   'email' => $gear['email'],
                   'note' => $gear['name'] !== '' ? $gear['name'] . ', ' . $gear['title'] : '');
-$routes[] = array('ask' => 'Sponsoring the club or offering a deal', 'email' => $partner['email'],
+$routes[] = array('ask' => 'The IKON Pass, club deals, or sponsoring the club', 'email' => $partner['email'],
                   'note' => $partner['name'] !== '' ? $partner['name'] . ', ' . $partner['title'] : '');
 
 $seen = array();

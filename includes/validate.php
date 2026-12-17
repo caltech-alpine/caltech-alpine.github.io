@@ -232,7 +232,8 @@ function alpine_required_roles()
     return array(
         'gear'         => 'the Gear page shows that officer as the person to book '
                         . 'specialist equipment through (gear.php)',
-        'partnerships' => 'the member-deals note names that officer as who to ask '
-                        . 'about discounts (includes/benefits.php)',
+        'partnerships' => 'Contact, the Join FAQ and the member-deals note name that '
+                        . 'officer as who to ask about the IKON Pass and discounts '
+                        . '(contact.php, join.php, includes/benefits.php)',
     );
 }
