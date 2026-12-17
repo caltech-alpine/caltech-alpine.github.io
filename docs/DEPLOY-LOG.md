@@ -9,7 +9,24 @@ rather than describing it.
 
 ---
 
-## 2026-12-17 (latest) - IKON Pass questions go to the Partnerships & Deals Lead
+## 2026-12-17 (latest) - alpine@caltech.edu retired; footer shows IKON Pass discounts
+
+**Who:** Claude, at Kyle's instruction ("add deals shark email to the footer
+... alpine@caltech.edu is dead, let's just replace it with zach (presidents)
+email for now"; "it's ikon pass discounts").
+**Deployed:** `dc5588a`. `links.officers` is blank, and `includes/bootstrap.php`
+fills it with the President's address from the roster. The footer has an
+"IKON Pass discounts" line with the Partnerships & Deals Lead's address. CI
+green; `bin/deploy` reported "serving dc5588a"; `verify_deploy.py --expect
+dc5588a`: 26 checks, 0 failed.
+
+Checking the addresses needs a decode step: Cloudflare rewrites every address
+in the served HTML to `/cdn-cgi/l/email-protection` plus a `data-cfemail` hex
+string, so `curl | grep zauvil` finds nothing even when the page is correct.
+Decoding (the first byte is the XOR key) on live Contact and Join gave
+zauvil@, hkrynick@, alpine-secretary@ and fmccann@, and no alpine@.
+
+## 2026-12-17 - IKON Pass questions go to the Partnerships & Deals Lead
 
 **Who:** Claude, at Kyle's instruction ("we get a lot of IKON questions. i want to make sure they are going to her").
 **Deployed:** `938e8ae`. Contact row reads "The IKON Pass, club deals, or
