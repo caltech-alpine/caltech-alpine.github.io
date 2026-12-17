@@ -9,7 +9,13 @@ rather than describing it.
 
 ---
 
-## 2026-12-17 (latest) - Contact is its own page; officer emails fit
+## 2026-12-17 (latest) - Contact: "the officer who runs it" row removed
+
+**Who:** Claude, at Kyle's instruction ("remove 'the officer who runs it'").
+**Deployed:** `fad8039`. CI green; `bin/deploy` reported "serving fad8039";
+`verify_deploy.py --expect fad8039`: 26 checks, 0 failed. No failures.
+
+## 2026-12-17 - Contact is its own page; officer emails fit
 
 **Who:** Claude, at Kyle's instruction ("reduce the font size of the emails ... the contact page not even being its own"), then "just push and deploy by default".
 **Deployed:** `a4f903e`, to **https://alpine.caltech.edu**. No failures.
