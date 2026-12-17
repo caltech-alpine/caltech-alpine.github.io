@@ -36,21 +36,24 @@ $PAGE = array(
 $gear    = alpine_role_contact('gear');
 $partner = alpine_role_contact('partnerships');
 
-/* One row per question. 'note' is optional. An address that repeats the row
+/* One row per question, and the label IS the question, in the words a visitor
+   would use (the GSC Contact page's 'topic' line: "Housing, well-being, and
+   quality of life", not "Advocacy"). 'note' is optional. An address that repeats the row
    above it (an empty job falling back to the officers' mailbox) is dropped,
    because two rows that send you to the same place are one row. */
 $routes = array(
-    array('ask' => 'General questions', 'email' => cfg('links.officers')),
+    array('ask' => 'Anything about the club, or not sure who to ask', 'email' => cfg('links.officers')),
 );
 if (cfg('links.secretary')) {
     $routes[] = array(
-        'ask'   => 'Membership',
+        'ask'   => 'Joining the club, or a question about membership',
         'email' => cfg('links.secretary'),
     );
 }
-$routes[] = array('ask' => 'Club gear',   'email' => $gear['email'],
+$routes[] = array('ask' => 'Reserving club climbing, ice or packrafting gear',
+                  'email' => $gear['email'],
                   'note' => $gear['name'] !== '' ? $gear['name'] . ', ' . $gear['title'] : '');
-$routes[] = array('ask' => 'Sponsorship', 'email' => $partner['email'],
+$routes[] = array('ask' => 'Sponsoring the club or offering a deal', 'email' => $partner['email'],
                   'note' => $partner['name'] !== '' ? $partner['name'] . ', ' . $partner['title'] : '');
 
 $seen = array();
@@ -70,7 +73,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section">
   <div class="wrap wrap--narrow">
-    <dl class="contact-list">
+    <dl class="contact-list contact-list--topics">
       <?php foreach ($routes as $r): ?>
         <div>
           <dt><?= e($r['ask']) ?></dt>

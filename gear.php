@@ -173,7 +173,7 @@ require __DIR__ . '/includes/header.php';
              without touching this page. */ ?>
     <?php if ($gear): ?>
       <div class="inventory mt-lg">
-        <?php foreach ($gear as $source): ?>
+        <?php foreach ($gear as $sourceKey => $source): ?>
           <div class="inventory__source">
             <h3 class="inventory__title"><?= e($source['title']) ?></h3>
             <p class="inventory__blurb"><?= e($source['blurb']) ?></p>
@@ -186,13 +186,38 @@ require __DIR__ . '/includes/header.php';
                 <?php endforeach; ?>
               </ul>
             <?php endforeach; ?>
+
+            <?php /* HOW TO GET IT, ON THE LIST ITSELF (Kyle, 2026-12-17: "put the
+                     link and the email in the same div ... where people will be
+                     reading the availability"). Somebody who has just found the
+                     ice screws in this list should not have to scroll back up to
+                     the paragraph that says how to book them. The buttons above
+                     stay for the reader who arrives knowing what they want; this
+                     is the same link, not a second fact. Keyed by the source's
+                     id in data/gear.php. */ ?>
+            <?php if ($sourceKey === 'caltech_y' && cfg('links.gear_rental')): ?>
+              <div class="inventory__book">
+                <a class="arrow-link" href="<?= e(alpine_outbound('gear_rental')) ?>" rel="noopener">
+                  Check availability and rent at the Caltech Y <?= icon('external', 'icon icon--xs') ?>
+                </a>
+              </div>
+            <?php elseif ($sourceKey === 'gear_officer'): ?>
+              <?php $gearContact = alpine_role_contact('gear'); ?>
+              <div class="inventory__book">
+                <?php if (cfg('links.gear_form')): ?>
+                  <a class="arrow-link" href="<?= e(alpine_outbound('gear_form')) ?>" rel="noopener">
+                    Request club gear <?= icon('external', 'icon icon--xs') ?>
+                  </a>
+                <?php endif; ?>
+                <p class="inventory__contact">
+                  Questions:
+                  <a href="mailto:<?= e($gearContact['email']) ?>"><?= e($gearContact['email']) ?></a>
+                </p>
+              </div>
+            <?php endif; ?>
           </div>
         <?php endforeach; ?>
       </div>
-
-      <p class="inventory__foot">
-        Check the Caltech Y website for current availability.
-      </p>
     <?php endif; ?>
 
   </div>

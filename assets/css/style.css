@@ -1282,6 +1282,8 @@ body.nav-open { overflow: hidden; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 .inventory__source {
+  display: flex;
+  flex-direction: column;
   padding: clamp(1.4rem, 3vw, 1.9rem);
   background: var(--white);
   border-radius: var(--r);
@@ -1324,6 +1326,16 @@ body.nav-open { overflow: hidden; }
   background: var(--line-strong);
 }
 
+/* How to book what is in this card, pinned to the bottom so both cards end on
+   their link at the same height. */
+.inventory__book {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.inventory__source > .inventory__list:last-of-type { margin-bottom: 1.1rem; }
+.inventory__contact { margin-top: .5rem; font-size: .88rem; color: var(--text-mute); }
+.inventory__contact .copy, .inventory__contact a { font-size: inherit; }
 .inventory__foot {
   margin-top: 1.25rem;
   font-size: .88rem;
@@ -1450,6 +1462,14 @@ body.nav-open { overflow: hidden; }
 }
 .contact-list dd { margin: 0; font-size: var(--step-0); font-weight: 600; }
 .contact-list dd a { color: var(--accent-text); text-underline-offset: .2em; overflow-wrap: anywhere; }
+/* Contact page: the label is a question in sentence case, not an eyebrow. */
+.contact-list--topics dt {
+  font-size: .98rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
 .contact-list__note {
   display: block;
   margin-top: .2rem;
