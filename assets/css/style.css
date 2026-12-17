@@ -684,28 +684,31 @@ h1, h2, h3, h4 {
 .nav__list { display: flex; align-items: center; gap: .15rem; }
 .nav__item { display: flex; align-items: center; }
 
+/* HOVER: AN UNDERLINE SWEEPS OUT FROM THE CENTRE (2026-12-17, Kyle: "more
+   like simon's. i like the hover over effect"). Taken from the Billinge group
+   site (billinge-websites/style.css, .site-head nav a), which took it from the
+   GSC site; the colours are ours. The line is a background gradient whose
+   width animates from 0, so it needs no extra element and cannot shift the
+   text. Hover, keyboard focus and the current page all show the same state,
+   which is how the reader learns what the line means. */
 .nav__link {
   display: block;
-  padding: .55rem .7rem;
-  border-radius: var(--r-sm);
+  padding: .55rem .7rem .65rem;
   color: var(--on-dark);
-  font-size: .93rem;
+  font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: color var(--speed) var(--ease), background var(--speed) var(--ease);
+  background: linear-gradient(var(--accent-on-dark), var(--accent-on-dark))
+              no-repeat center calc(100% - .3rem) / 0 2px;
+  transition: background-size .25s var(--ease), color var(--speed) var(--ease);
 }
-.nav__link:hover { color: var(--white); background: rgba(255, 255, 255, .07); }
-.nav__link.is-current { color: var(--white); }
-.nav__link.is-current::after {
-  content: '';
-  display: block;
-  height: 2px;
-  margin-top: .3rem;
-  background: var(--alpenglow);
-  border-radius: 2px;
+.nav__link:hover,
+.nav__link:focus-visible,
+.nav__link.is-current {
+  color: var(--accent-on-dark);
+  background-size: calc(100% - 1.4rem) 2px;
 }
-
 
 
 .masthead__cta { display: none; }
@@ -744,14 +747,26 @@ h1, h2, h3, h4 {
   padding-top: .25rem;
   border-top: 1px solid var(--ink-line);
 }
+/* The same line as the desktop nav, swept from the left because these sit
+   flush left, and kept on the page you are on. inline-block so the line is as
+   wide as the words, not the screen. */
 .mobile-nav__top {
-  display: block;
+  display: inline-block;
   padding: .8rem 0 .55rem;
   color: var(--white);
   font-size: 1.22rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
+  background: linear-gradient(var(--accent-on-dark), var(--accent-on-dark))
+              no-repeat left calc(100% - .25rem) / 0 2px;
+  transition: background-size .25s var(--ease), color var(--speed) var(--ease);
+}
+.mobile-nav__top:hover,
+.mobile-nav__top:focus-visible,
+.mobile-nav__top.is-current {
+  color: var(--accent-on-dark);
+  background-size: 100% 2px;
 }
 .mobile-nav__sub {
   display: flex;

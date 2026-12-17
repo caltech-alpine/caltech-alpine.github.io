@@ -300,10 +300,14 @@ $siteRoot = rtrim(cfg('site.url'), '/');
   <nav class="mobile-nav" id="mobile-nav" aria-label="Main (mobile)" hidden>
     <div class="wrap">
       <ul class="mobile-nav__list">
-        <li><a class="mobile-nav__top" href="<?= e(url('index.php')) ?>">Home</a></li>
+        <?php $isHome = alpine_is_current('index.php', $currentNav); ?>
+        <li><a class="mobile-nav__top<?= $isHome ? ' is-current' : '' ?>" href="<?= e(url('index.php')) ?>"
+               <?= $isHome ? 'aria-current="page"' : '' ?>>Home</a></li>
         <?php foreach ($navItems as $item): ?>
+          <?php $isHere = alpine_is_current($item['href'], $currentNav); ?>
           <li>
-            <a class="mobile-nav__top" href="<?= e(url($item['href'])) ?>"><?= e($item['label']) ?></a>
+            <a class="mobile-nav__top<?= $isHere ? ' is-current' : '' ?>" href="<?= e(url($item['href'])) ?>"
+               <?= $isHere ? 'aria-current="page"' : '' ?>><?= e($item['label']) ?></a>
             <?php if (!empty($item['children'])): ?>
               <ul class="mobile-nav__sub">
                 <?php foreach ($item['children'] as $child): ?>
