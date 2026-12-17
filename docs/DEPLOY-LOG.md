@@ -9,7 +9,24 @@ rather than describing it.
 
 ---
 
-## 2026-12-17 (latest) - Gear cards carry their booking link; Contact labels are questions
+## 2026-12-17 (latest) - IKON Pass questions go to the Partnerships & Deals Lead
+
+**Who:** Claude, at Kyle's instruction ("we get a lot of IKON questions. i want to make sure they are going to her").
+**Deployed:** `938e8ae`. Contact row reads "The IKON Pass, club deals, or
+sponsoring the club"; the officer card's `contact_for` names IKON; Join has an
+FAQ "Does the club have an IKON Pass discount?" with the holder's address via
+`alpine_role_contact('partnerships')`. No deal is advertised (see
+`data/benefits.csv`). CI green, then `bin/deploy` over plink:
+
+```
+GitHub's checks on 938e8ae passed.
+backed up the current site to /srv/www.alpine.caltech.edu/www/backups/docroot-2026-12-17-1531
+  ok   https://alpine.caltech.edu is serving 938e8ae - the commit just published.
+```
+
+`verify_deploy.py --expect 938e8ae`: 26 checks, 0 failed. No failures.
+
+## 2026-12-17 - Gear cards carry their booking link; Contact labels are questions
 
 **Who:** Claude, at Kyle's instruction ("put the link and the email in the same div ... where people will be reading the availability").
 **Deployed:** `324a386`. CI green; `bin/deploy` reported "serving 324a386". No failures.
