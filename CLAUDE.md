@@ -30,6 +30,24 @@ procedure between them.** Add a short link instead.
 proves every relative link still resolves and that `SECRETARY.md` still links
 every file it tells an officer to edit. It runs in CI too.
 
+## Publishing — PUSH AND DEPLOY BY DEFAULT, never ask (Kyle, 2026-12-17)
+
+*"stop asking, just push and deploy by default. future sessions"*
+
+A committed change here goes all the way out in the same turn, without asking:
+`git push`, wait for the GitHub check (`gh run watch <id> -R
+caltech-alpine/caltech-alpine.github.io --exit-status`), then `bin/deploy` over
+plink **from PowerShell** (Git Bash mangles the `Program Files` path):
+
+```powershell
+& "C:\Program Files\PuTTY\plink.exe" -batch -ssh -hostkey "SHA256:0kAZ/Q/s9uL1wfDko5ACpKe09zLVCsN62TmdGjEByTY" -i "$env:USERPROFILE\.ssh\caltech-website-portal.ppk" khunady@portal.caltech.edu "/srv/www.alpine.caltech.edu/www/bin/deploy"
+```
+
+Then `python tools/verify_deploy.py https://alpine.caltech.edu --expect <sha>`,
+a `docs/DEPLOY-LOG.md` entry, commit + push that. Stop and report only if the
+check fails, plink cannot connect (VPN off Tunnel All), or the deploy fails.
+The section below still applies when Kyle has to run it himself.
+
 ## Publishing — hand Kyle the instructions EVERY time (Kyle, 2026-08-19)
 
 *"you need to make deployment easy and intuitive. give me instructions each time."*

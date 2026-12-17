@@ -9,7 +9,29 @@ rather than describing it.
 
 ---
 
-## 2026-12-16 (latest) - how the club looks in Google
+## 2026-12-17 (latest) - Contact is its own page; officer emails fit
+
+**Who:** Claude, at Kyle's instruction ("reduce the font size of the emails ... the contact page not even being its own"), then "just push and deploy by default".
+**Deployed:** `a4f903e`, to **https://alpine.caltech.edu**. No failures.
+
+`contact.php` routes a question to an inbox (the GSC site's rule); About lost
+its Contact section and `site.js` forwards `about.php#contact`. The email bug:
+the copy button that replaces each officer's mailto link dropped the
+`officer__mail` class, so addresses rendered at 17 px and wrapped mid-address;
+now 12.5 px, one line even at the narrowest 176 px card. CI green, then
+`bin/deploy` over plink:
+
+```
+GitHub's checks on a4f903e passed.
+backed up the current site to /srv/www.alpine.caltech.edu/www/backups/docroot-2026-12-17-1500
+  ok   https://alpine.caltech.edu is serving a4f903e - the commit just published.
+```
+
+`verify_deploy.py --expect a4f903e`: 26 checks, 0 failed (contact.php added to its list).
+A bare `"/c/Program Files/PuTTY/plink"` from Git Bash failed again with
+`C:/Program: No such file or directory`; plink from PowerShell worked.
+
+## 2026-12-16 - how the club looks in Google
 
 **Who:** Claude, at Kyle's instruction ("the logo is off and the thumbnail is ugly. fix this. push and submit to page").
 **Deployed:** `3b7898d`, to **https://alpine.caltech.edu**. No failures.
