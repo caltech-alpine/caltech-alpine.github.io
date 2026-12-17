@@ -377,7 +377,7 @@ function alpine_role_status_html($role)
 {
     $line = alpine_role_status_line($role);
     if ($line === '' || $role['state'] !== ALPINE_ROLE_HANDOVER) { return e($line); }
-    return '<a href="' . e(url('about.php#contact')) . '">' . e($line) . '</a>';
+    return '<a href="' . e(url('contact.php')) . '">' . e($line) . '</a>';
 }
 
 /* alpine_role_help_phrase() and alpine_role_need_phrase() lived here. Both

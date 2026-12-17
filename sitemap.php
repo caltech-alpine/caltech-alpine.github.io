@@ -20,6 +20,7 @@ $pages = array(
     array('gear.php',    '0.8'),
     array('about.php',   '0.7'),
     array('support.php', '0.6'),
+    array('contact.php', '0.6'),
 );
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

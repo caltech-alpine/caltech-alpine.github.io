@@ -68,14 +68,13 @@ return array(
         ),
     ),
 
-    /* CONTACT is top-level although it is only a section of About. It used to
-       be a sub-item there, and since the header shows no sub-items, a visitor
-       had to guess that "About" hides an email address. It is the one anchor
-       people arrive looking for, so it gets its own word in the menu. It stays
-       a section rather than a page: one address list, written once. */
+    /* CONTACT is its own page (2026-12-17). It was a section of About, reached
+       by an anchor, so the menu item never lit up and the reader landed at the
+       bottom of somebody else's page. contact.php routes a question to an
+       inbox; the officer roster stays on About. */
     array(
         'label' => 'Contact',
-        'href'  => 'about.php#contact',
+        'href'  => 'contact.php',
     ),
 
 );

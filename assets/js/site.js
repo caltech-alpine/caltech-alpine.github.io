@@ -12,6 +12,16 @@
 (function () {
   'use strict';
 
+  /* ---------------------------------------------- old Contact links */
+  /* Contact was a section of About until 2026-12-17 and is its own page now.
+     A fragment never reaches the server, so .htaccess cannot redirect
+     about.php#contact; this does. Keeps the extension, so the static preview
+     (about.html -> contact.html) is forwarded too. */
+  if (location.hash === '#contact' && /\/about\.(php|html)$/.test(location.pathname)) {
+    location.replace(location.pathname.replace(/about\.(php|html)$/, 'contact.$1'));
+    return;
+  }
+
   /* ---------------------------------------------------------------- menu */
 
   var toggle = document.querySelector('.masthead__toggle');
@@ -167,10 +177,21 @@
         return;
       }
 
+      /* The button takes over the link's own class (officer__mail on the
+         officer cards), or the page's size rule for that address stops
+         applying the moment JavaScript runs: the officer emails rendered at
+         body size and wrapped mid-address until 2026-12-17. And a <wbr> after
+         the @, so a narrow card breaks there rather than anywhere. */
+      var showAddress = function () {
+        var at = shown.indexOf('@');
+        button.textContent = shown.slice(0, at + 1);
+        button.appendChild(document.createElement('wbr'));
+        button.appendChild(document.createTextNode(shown.slice(at + 1)));
+      };
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'copy';
-      button.textContent = shown;
+      button.className = ('copy ' + link.className).trim();
+      showAddress();
       button.setAttribute('aria-label', 'Copy ' + shown + ' to the clipboard');
       button.title = 'Copy to clipboard';
 
@@ -183,7 +204,7 @@
           window.clearTimeout(restore);
           restore = window.setTimeout(function () {
             button.classList.remove('is-copied');
-            button.textContent = shown;
+            showAddress();
           }, 1600);
         }, function () {
           // Clipboard refused. Fall back to selecting it so it can be copied

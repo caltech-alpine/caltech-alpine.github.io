@@ -494,7 +494,10 @@ h1, h2, h3, h4 {
   text-decoration: underline;
   text-underline-offset: .2em;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  word-break: break-all;
+  /* Break after the @ (site.js puts a <wbr> there), and mid-word only as a
+     last resort. break-all split addresses anywhere, even when they fit. */
+  overflow-wrap: anywhere;
+  text-align: left;
   transition: color var(--speed) var(--ease);
 }
 .copy::after {
@@ -1403,7 +1406,7 @@ body.nav-open { overflow: hidden; }
 .officer__name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.015em; line-height: 1.25; }
 .officer__role { font-size: .88rem; color: var(--accent-text); font-weight: 600; margin-top: .1rem; }
 .officer__handles { font-size: .85rem; color: var(--text-mute); line-height: 1.45; margin-top: .35rem; }
-.officer__mail { display: inline-block; margin-top: .35rem; font-size: .84rem; color: var(--text-mute); }
+.officer__mail { display: inline-block; margin-top: .35rem; font-size: .78rem; color: var(--text-mute); }
 .officer__mail:hover { color: var(--accent-text); }
 
 /* A quiet framed aside used for the mission line and similar. */
@@ -1445,8 +1448,8 @@ body.nav-open { overflow: hidden; }
   text-transform: uppercase;
   color: var(--text-mute);
 }
-.contact-list dd { margin: 0; font-size: var(--step-1); font-weight: 600; }
-.contact-list dd a { color: var(--accent-text); text-underline-offset: .2em; word-break: break-all; }
+.contact-list dd { margin: 0; font-size: var(--step-0); font-weight: 600; }
+.contact-list dd a { color: var(--accent-text); text-underline-offset: .2em; overflow-wrap: anywhere; }
 .contact-list__note {
   display: block;
   margin-top: .2rem;

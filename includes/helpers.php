@@ -175,8 +175,8 @@ function alpine_data_errors()
 /**
  * True when a link should be marked as the current page.
  * Compares file names so query strings do not matter. A link to a section
- * (about.php#contact) is never the current page, or About and Contact would
- * both light up on about.php.
+ * (about.php#officers) is never the current page, or a parent and its anchor
+ * would both light up.
  */
 function alpine_is_current($href, $currentPage)
 {

@@ -76,7 +76,8 @@ events.php           Events and trips (upcoming, calendar, past)
 join.php             Join
 gear.php             Gear rental
 roles.php            Get Involved: the jobs, which are open, how to start
-about.php            What we do, officers, contact
+about.php            What we do, officers
+contact.php          Contact: a question, and the address that answers it
 support.php          Sponsorship and donations
 404.php              Page not found
 sitemap.php          Generated sitemap

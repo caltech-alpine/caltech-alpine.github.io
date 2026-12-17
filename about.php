@@ -260,42 +260,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 
-<!-- ====================================================== contact ==== -->
-<section class="section" id="contact">
-  <div class="wrap wrap--narrow">
-    <?php /* TWO LABELS AND TWO ADDRESSES. What went, 2026-08-31:
-
-             * the eyebrow "Contact" over the heading "Contact the club", which
-               is the same word in smaller type. The heading is now "Contact",
-               matching what the navigation calls this anchor.
-             * "Reaches the current officers" and "Including requests to join
-               from outside Caltech and JPL", which are what the labels above
-               them already say.
-             * a third row, "Activity questions -- find the officer who looks
-               after it", pointing back up this same page to the roster the
-               reader has just scrolled through, which also carries a catch-all
-               note of its own. */ ?>
-    <h2 class="h2">Contact</h2>
-
-    <dl class="contact-list mt-lg">
-      <div>
-        <dt>General questions</dt>
-        <dd>
-          <a href="mailto:<?= e(cfg('links.officers')) ?>"><?= e(cfg('links.officers')) ?></a>
-        </dd>
-      </div>
-
-      <?php if (cfg('links.secretary')): ?>
-        <div>
-          <dt>Membership</dt>
-          <dd>
-            <a href="mailto:<?= e(cfg('links.secretary')) ?>"><?= e(cfg('links.secretary')) ?></a>
-          </dd>
-        </div>
-      <?php endif; ?>
-
-    </dl>
-  </div>
-</section>
+<?php /* The Contact section that lived here is its own page now, contact.php
+         (2026-12-17). site.js forwards old about.php#contact links there. */ ?>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

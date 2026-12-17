@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT_TARGETS = [
     "index.php", "events.php", "join.php", "roles.php", "gear.php", "about.php",
-    "support.php", "404.php",
+    "support.php", "contact.php", "404.php",
     "includes/partials.php", "includes/config.php",
     "data/gear.php", "data/sponsors.php",
     # Officer-written prose, same as any page: the role descriptions in
