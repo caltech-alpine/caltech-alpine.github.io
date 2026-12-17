@@ -8,7 +8,8 @@
  * site made the same move and states the rule this page follows: Contact is a
  * ROUTER, question -> inbox, not a third overview of who the club is. So there
  * is no roster here and no description of the club; the officer cards stay on
- * About, and the last row below sends people there.
+ * About. A last row, "A trip, a climb or a talk -> The officer who runs it",
+ * linking to that roster, was cut the same day (Kyle: remove it).
  *
  * Every address comes from somewhere else and is written nowhere here:
  *   includes/config.php  links.officers, links.secretary
@@ -81,13 +82,6 @@ require __DIR__ . '/includes/header.php';
           </dd>
         </div>
       <?php endforeach; ?>
-
-      <div>
-        <dt>A trip, a climb or a talk</dt>
-        <dd>
-          <a href="<?= e(url('about.php#officers')) ?>">The officer who runs it</a>
-        </dd>
-      </div>
     </dl>
   </div>
 </section>
